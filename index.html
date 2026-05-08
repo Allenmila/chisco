@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftLync — Payments Reimagined</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">Swift<span>Lync</span></div>
+            <nav class="sidebar-nav">
+                <button class="s-nav-btn active" id="snav-home" onclick="navigate('homeScreen')"><ion-icon
+                        name="home-outline"></ion-icon>Home</button>
+                <button class="s-nav-btn" id="snav-activity" onclick="navigate('activityScreen')"><ion-icon
+                        name="receipt-outline"></ion-icon>Activity</button>
+                <button class="s-nav-btn" id="snav-wallet" onclick="showToast('Wallet — coming soon!')"><ion-icon
+                        name="wallet-outline"></ion-icon>Wallet</button>
+                <button class="s-nav-btn" id="snav-profile" onclick="navigate('profileScreen')"><ion-icon
+                        name="person-outline"></ion-icon>Profile</button>
+                <button class="s-nav-btn" onclick="showToast('Settings')"><ion-icon
+                        name="settings-outline"></ion-icon>Settings</button>
+            </nav>
+            <button class="sidebar-send-btn" onclick="navigate('sendScreen')"><ion-icon
+                    name="paper-plane-outline"></ion-icon>Send Money</button>
+            <div class="sidebar-user" onclick="navigate('profileScreen')">
+                <div class="sidebar-avatar">AK</div>
+                <div>
+                    <div class="sidebar-user-name">Alex Kim</div>
+                    <div class="sidebar-user-email">alex.kim@email.com</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="main-area">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-logo">Swift<span>Lync</span></div>
+                <div class="topbar-actions">
+                    <button type="button" class="topbar-btn" title="Scan QR code"
+                        onclick="showToast('Scan QR code')"><ion-icon name="scan-outline"></ion-icon></button>
+                    <button type="button" class="topbar-btn" title="Notifications"
+                        onclick="showToast('3 new notifications')" style="position:relative;"><ion-icon
+                            name="notifications-outline"></ion-icon><span class="notif-dot"></span></button>
+                    <div class="topbar-avatar" onclick="navigate('profileScreen')">AK</div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content-scroll">
+                <div class="content-inner">
+
+                    <!-- ═══ HOME ═══ -->
+                    <div class="screen active" id="homeScreen">
+
+                        <!-- Desktop hero -->
+                        <div class="desktop-hero-row">
+                            <div class="dhr-left">
+                                <div class="dhr-greeting">Good morning 👋</div>
+                                <div class="dhr-name">Alex Kim</div>
+                                <div class="dhr-bal-label">Total Balance</div>
+                                <div class="dhr-balance"><sup
+                                        style="font-size:22px;vertical-align:super;">$</sup>12,845<span
+                                        style="font-size:26px;letter-spacing:0;">.60</span></div>
+                                <div class="dhr-change"><span class="pos">▲ +8.20</span> todays rate</div>
+                            </div>
+                            <div class="dhr-right">
+                                <div class="dhr-stat">
+                                    <div class="dhr-stat-val">$8,420</div>
+                                    <div class="dhr-stat-label">Main Wallet</div>
+                                </div>
+                                <div class="dhr-stat">
+                                    <div class="dhr-stat-val">248</div>
+                                    <div class="dhr-stat-label">Payments</div>
+                                </div>
+                                <div class="dhr-stat">
+                                    <div class="dhr-stat-val">4.9★</div>
+                                    <div class="dhr-stat-label">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile header -->
+                        <div class="home-header">
+                            <div class="header-top">
+                                <div class="mob-logo">Swift<span>Lync</span></div>
+                                <div class="header-actions">
+                                    <button class="icon-btn" title="Scan QR Code"
+                                        onclick="showToast('Scan QR Code')"><ion-icon
+                                            name="scan-outline"></ion-icon></button>
+                                    <button class="icon-btn" title="Notifications"
+                                        onclick="showToast('3 new notifications')" style="position:relative;">
+                                        <ion-icon name="notifications-outline"></ion-icon>
+                                        <span
+                                            style="position:absolute;top:7px;right:8px;width:7px;height:7px;background:#ff4d4d;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);"></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="balance-section">
+                                <div class="balance-label">Total Balance</div>
+                                <div class="balance-amount"><sup>$</sup>12,845<span
+                                        style="font-size:clamp(18px,4vw,26px);letter-spacing:0;">.60</span></div>
+                                <div class="balance-change"><span class="pos">▲ +8.20</span> this week</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick actions -->
+                        <div class="quick-actions">
+                            <div class="qa-card">
+                                <button class="qa-btn" onclick="navigate('sendScreen')">
+                                    <div class="qa-icon blue"><ion-icon name="paper-plane-outline"></ion-icon></div>
+                                    <span class="qa-label">Send</span>
+                                </button>
+                                <button class="qa-btn" onclick="showToast('Request Money')">
+                                    <div class="qa-icon sky"><ion-icon name="arrow-down-outline"></ion-icon></div><span
+                                        class="qa-label">Request</span>
+                                </button>
+                                <button class="qa-btn" onclick="showToast('Add Money')">
+                                    <div class="qa-icon gold"><ion-icon name="add-circle-outline"></ion-icon></div><span
+                                        class="qa-label">Add</span>
+                                </button>
+                                <button class="qa-btn" onclick="showToast('More Options')">
+                                    <div class="qa-icon teal"><ion-icon name="arrow-up-outline"></ion-icon>
+                                    </div><span class="qa-label">Withdraw</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="two-col" style="margin-top:22px;">
+                            <div class="section" style="padding-top:0;">
+                                <div class="section-header"><span class="section-title">My Wallets</span><span
+                                        class="section-link" onclick="showToast('Add new card')">+ Add</span></div>
+                                <div class="card-row">
+                                    <div class="linked-card blue">
+                                        <div class="card-type">PayFlow Wallet</div>
+                                        <div class="card-number">•••• •••• 4821</div>
+                                        <div class="card-balance-label">Available</div>
+                                        <div class="card-balance">$8,420.00</div>
+                                    </div>
+                                    <div class="linked-card gold">
+                                        <div class="card-type">Savings Vault</div>
+                                        <div class="card-number">•••• •••• 7354</div>
+                                        <div class="card-balance-label">Available</div>
+                                        <div class="card-balance">$4,425.60</div>
+                                    </div>
+                                    <div class="linked-card teal">
+                                        <div class="card-type">Business</div>
+                                        <div class="card-number">•••• •••• 1109</div>
+                                        <div class="card-balance-label">Available</div>
+                                        <div class="card-balance">$0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="section" style="padding-top:0;">
+                                <div class="section-header"><span class="section-title">Recent</span><span
+                                        class="section-link" onclick="navigate('activityScreen')">See all</span></div>
+                                <div>
+                                    <div class="tx-item" onclick="showToast('Sarah Johnson — +$250.00')">
+                                        <div class="tx-avatar" style="background:#e8faf0;color:#006729;">SJ</div>
+                                        <div class="tx-info">
+                                            <div class="tx-name">Sarah Johnson</div>
+                                            <div class="tx-desc">Dinner split · Yesterday</div>
+                                        </div>
+                                        <div class="tx-amount">
+                                            <div class="tx-val credit">+$250.00</div>
+                                            <div class="tx-date">May 6</div>
+                                        </div>
+                                    </div>
+                                    <div class="tx-item" onclick="showToast('Netflix — $15.99')">
+                                        <div class="tx-avatar" style="background:#fff0f0;color:#cc0000;">N</div>
+                                        <div class="tx-info">
+                                            <div class="tx-name">Netflix</div>
+                                            <div class="tx-desc">Monthly subscription</div>
+                                        </div>
+                                        <div class="tx-amount">
+                                            <div class="tx-val">−$15.99</div>
+                                            <div class="tx-date">May 5</div>
+                                        </div>
+                                    </div>
+                                    <div class="tx-item" onclick="showToast('Marcus W. — +$80.00')">
+                                        <div class="tx-avatar" style="background:#e8f0fe;color:#003087;">MW</div>
+                                        <div class="tx-info">
+                                            <div class="tx-name">Marcus W.</div>
+                                            <div class="tx-desc">Concert tickets</div>
+                                        </div>
+                                        <div class="tx-amount">
+                                            <div class="tx-val credit">+$80.00</div>
+                                            <div class="tx-date">May 4</div>
+                                        </div>
+                                    </div>
+                                    <div class="tx-item" onclick="showToast('Uber — $12.40')">
+                                        <div class="tx-avatar" style="background:#f5f5f5;color:#444;">U</div>
+                                        <div class="tx-info">
+                                            <div class="tx-name">Uber</div>
+                                            <div class="tx-desc">Ride to airport</div>
+                                        </div>
+                                        <div class="tx-amount">
+                                            <div class="tx-val">−$12.40</div>
+                                            <div class="tx-date">May 3</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pb-safe"></div>
+                    </div>
+
+                    <!-- ═══ SEND ═══ -->
+                    <div class="screen" id="sendScreen">
+                        <div class="send-header">
+                            <div class="back-row"><button class="back-btn" onclick="navigate('homeScreen')"><ion-icon
+                                        name="arrow-back-outline"></ion-icon>Back</button></div>
+                            <div class="screen-title">Send Money</div>
+                            <div class="screen-sub">Who are you sending to?</div>
+                        </div>
+
+                        <div class="send-layout">
+                            <div class="send-left-col">
+                                <div class="recipient-scroll">
+                                    <div class="rec-chip selected" onclick="selectRecipient(this,'Sarah J.')">
+                                        <div class="rec-avatar" style="background:#e8faf0;color:#006729;">SJ</div>
+                                        <div class="rec-name">Sarah J.</div>
+                                    </div>
+                                    <div class="rec-chip" onclick="selectRecipient(this,'Marcus W.')">
+                                        <div class="rec-avatar" style="background:#e8f0fe;color:#003087;">MW</div>
+                                        <div class="rec-name">Marcus W.</div>
+                                    </div>
+                                    <div class="rec-chip" onclick="selectRecipient(this,'Amy Liu')">
+                                        <div class="rec-avatar" style="background:#fff3e0;color:#c47a00;">AL</div>
+                                        <div class="rec-name">Amy Liu</div>
+                                    </div>
+                                    <div class="rec-chip" onclick="selectRecipient(this,'Chris P.')">
+                                        <div class="rec-avatar" style="background:#f5f0ff;color:#5a2ea6;">CP</div>
+                                        <div class="rec-name">Chris P.</div>
+                                    </div>
+                                    <div class="rec-chip" onclick="showToast('Search contacts')">
+                                        <div class="rec-avatar"
+                                            style="background:#f0f4ff;color:#6b7db3;border:1.5px dashed #b0bedf;">
+                                            <ion-icon name="add-outline" style="font-size:20px;"></ion-icon>
+                                        </div>
+                                        <div class="rec-name">New</div>
+                                    </div>
+                                </div>
+                                <div class="amount-pad">
+                                    <div class="amount-display"><span class="currency">$</span><span
+                                            id="amountDisplay">0</span></div>
+                                    <div class="amount-sub" id="recipientLabel">Sending to Sarah J.</div>
+                                </div>
+                                <div class="numpad">
+                                    <button class="numpad-key" onclick="numInput('1')">1</button><button
+                                        class="numpad-key" onclick="numInput('2')">2</button><button class="numpad-key"
+                                        onclick="numInput('3')">3</button>
+                                    <button class="numpad-key" onclick="numInput('4')">4</button><button
+                                        class="numpad-key" onclick="numInput('5')">5</button><button class="numpad-key"
+                                        onclick="numInput('6')">6</button>
+                                    <button class="numpad-key" onclick="numInput('7')">7</button><button
+                                        class="numpad-key" onclick="numInput('8')">8</button><button class="numpad-key"
+                                        onclick="numInput('9')">9</button>
+                                    <button class="numpad-key" onclick="numInput('.')">.</button><button
+                                        class="numpad-key" onclick="numInput('0')">0</button>
+                                    <button class="numpad-key del" onclick="numInput('del')" title="Backspace"><ion-icon
+                                            name="backspace-outline" style="font-size:22px;"></ion-icon></button>
+                                </div>
+                                
+                            </div>
+
+                            <!-- Desktop right col -->
+                            <div class="send-right-col">
+                                <div
+                                    style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px; margin-top: 20px;">
+                                    Payment Summary</div>
+                                <div
+                                    style="background:var(--surface2);border-radius:var(--radius-sm);padding:14px;margin-bottom:16px;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span
+                                            style="font-size:13px;color:var(--text-3);">Recipient</span><span
+                                            style="font-size:13px;font-weight:600;" id="summaryRecipient">Sarah
+                                            J.</span></div>
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span
+                                            style="font-size:13px;color:var(--text-3);">Amount</span><span
+                                            style="font-size:13px;font-weight:600;" id="summaryAmount">$0.00</span>
+                                    </div>
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span
+                                            style="font-size:13px;color:var(--text-3);">Fee</span><span
+                                            style="font-size:13px;font-weight:600;color:var(--success);">Free</span>
+                                    </div>
+                                    <div style="height:1px;background:var(--border);margin:10px 0;"></div>
+                                    <div style="display:flex;justify-content:space-between;"><span
+                                            style="font-size:14px;font-weight:700;">Total</span><span
+                                            style="font-size:14px;font-weight:700;color:var(--pp-gold);"
+                                            id="summaryTotal">$0.00</span></div>
+                                </div>
+                                <textarea class="note-input" rows="3" placeholder="Add a note (optional)..."
+                                    style="margin-bottom:16px;width:100%;"></textarea>
+                                <button class="send-btn" onclick="sendMoney()" style="width:100%;margin:0;"><ion-icon
+                                        name="paper-plane-outline"></ion-icon>Send Payment</button>
+                                <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-3);">
+                                    <ion-icon name="shield-checkmark-outline"
+                                        style="vertical-align:-3px;margin-right:4px;color:var(--success);font-size:14px;"></ion-icon>Protected
+                                    by SwiftLync Security
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pb-safe"></div>
+                    </div>
+
+                    <!-- ═══ ACTIVITY ═══ -->
+                    <div class="screen" id="activityScreen">
+                        <div class="activity-top">
+                            <div class="screen-title">Activity</div>
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" onclick="filterTab(this)">All</button>
+                                <button class="filter-tab" onclick="filterTab(this)">Received</button>
+                                <button class="filter-tab" onclick="filterTab(this)">Sent</button>
+                                <button class="filter-tab" onclick="filterTab(this)">Merchants</button>
+                                <button class="filter-tab" onclick="filterTab(this)">Pending</button>
+                            </div>
+                        </div>
+                        <div class="activity-list-wrap">
+                            <div class="activity-list">
+                                <div class="date-divider">Today — May 7</div>
+                                <div class="activity-item" onclick="showToast('Processing transfer...')">
+                                    <div class="act-icon pending"><ion-icon name="time-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">James T.</div>
+                                        <div class="act-sub">Rent split · Pending</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount" style="color:#7c5cfc;">−$650.00</div>
+                                        <div class="act-status pending">Processing</div>
+                                    </div>
+                                </div>
+                                <div class="date-divider">Yesterday — May 6</div>
+                                <div class="activity-item" onclick="showToast('Received $250.00 from Sarah J.')">
+                                    <div class="act-icon received"><ion-icon name="arrow-down-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Sarah Johnson</div>
+                                        <div class="act-sub">Dinner split · PayFlow</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount pos">+$250.00</div>
+                                        <div class="act-status">Completed</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item" onclick="showToast('Sent $45.00 to Marcus W.')">
+                                    <div class="act-icon sent"><ion-icon name="paper-plane-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Marcus W.</div>
+                                        <div class="act-sub">Groceries</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount">−$45.00</div>
+                                        <div class="act-status">Completed</div>
+                                    </div>
+                                </div>
+                                <div class="date-divider">May 5</div>
+                                <div class="activity-item" onclick="showToast('Netflix $15.99')">
+                                    <div class="act-icon merchant"><ion-icon name="card-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Netflix</div>
+                                        <div class="act-sub">Monthly subscription</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount">−$15.99</div>
+                                        <div class="act-status">Auto-pay</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item" onclick="showToast('Received $80.00 from Marcus W.')">
+                                    <div class="act-icon received"><ion-icon name="arrow-down-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Marcus W.</div>
+                                        <div class="act-sub">Concert tickets</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount pos">+$80.00</div>
+                                        <div class="act-status">Completed</div>
+                                    </div>
+                                </div>
+                                <div class="date-divider">May 4</div>
+                                <div class="activity-item" onclick="showToast('Uber $12.40')">
+                                    <div class="act-icon merchant"><ion-icon name="car-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Uber</div>
+                                        <div class="act-sub">Ride to airport</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount">−$12.40</div>
+                                        <div class="act-status">Completed</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item" onclick="showToast('Received $120.00 from Amy Liu')">
+                                    <div class="act-icon received"><ion-icon name="arrow-down-outline"></ion-icon></div>
+                                    <div class="act-detail">
+                                        <div class="act-title">Amy Liu</div>
+                                        <div class="act-sub">Birthday gift 🎂</div>
+                                    </div>
+                                    <div class="act-right">
+                                        <div class="act-amount pos">+$120.00</div>
+                                        <div class="act-status">Completed</div>
+                                    </div>
+                                </div>
+                                <div style="height:20px;"></div>
+                            </div>
+                        </div>
+                        <div class="pb-safe"></div>
+                    </div>
+
+                    <!-- ═══ PROFILE ═══ -->
+                    <div class="screen" id="profileScreen">
+                        <div class="profile-layout">
+                            <div>
+                                <div class="profile-hero">
+                                    <div class="profile-avatar-wrap">
+                                        <div class="profile-avatar">AK</div>
+                                        <div class="verified-badge"><ion-icon name="checkmark-outline"></ion-icon></div>
+                                    </div>
+                                    <div class="profile-name">Alex Kim</div>
+                                    <div class="profile-email">alex.kim@email.com</div>
+                                    <div class="profile-stats">
+                                        <div class="pstat">
+                                            <div class="pstat-val">$12.8K</div>
+                                            <div class="pstat-label">Balance</div>
+                                        </div>
+                                        <div class="pstat">
+                                            <div class="pstat-val">248</div>
+                                            <div class="pstat-label">Payments</div>
+                                        </div>
+                                        <div class="pstat">
+                                            <div class="pstat-val">4.9★</div>
+                                            <div class="pstat-label">Rating</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="menu-section">
+                                    <div class="menu-group">
+                                        <div class="menu-item" onclick="showToast('Personal Info')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="person-outline"
+                                                    style="font-size:18px;color:#023697;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Personal Information</div>
+                                                <div class="menu-sub">Name, phone, address</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                        <div class="menu-item" onclick="showToast('Banks & Cards')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="card-outline"
+                                                    style="font-size:18px;color:#009cde;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Banks & Cards</div>
+                                                <div class="menu-sub">3 linked accounts</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                        <div class="menu-item" onclick="showToast('Limits')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="stats-chart-outline"
+                                                    style="font-size:18px;color:#ff9600;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Limits & Verification</div>
+                                                <div class="menu-sub">Verified · $10,000/day</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                    </div>
+                                    <div class="menu-group">
+                                        <div class="menu-item" onclick="showToast('Security')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="shield-checkmark-outline"
+                                                    style="font-size:18px;color:#00b843;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Security</div>
+                                                <div class="menu-sub">Biometric, PIN, 2FA</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                        <div class="menu-item" onclick="showToast('Privacy')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="lock-closed-outline"
+                                                    style="font-size:18px;color:#7c5cfc;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Privacy</div>
+                                                <div class="menu-sub">Data sharing, permissions</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                        <div class="menu-item" onclick="showToast('Notifications')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="notifications-outline"
+                                                    style="font-size:18px;color:#e5183d;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Notifications</div>
+                                                <div class="menu-sub">Email, push, SMS</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                    </div>
+                                    <div class="menu-group">
+                                        <div class="menu-item" onclick="showToast('Help & Support')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="help-circle-outline"
+                                                    style="font-size:18px;color:#6b7db3;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title">Help & Support</div>
+                                                <div class="menu-sub">FAQs, live chat, disputes</div>
+                                            </div><ion-icon name="chevron-forward-outline"
+                                                class="menu-arrow"></ion-icon>
+                                        </div>
+                                        <div class="menu-item" onclick="showToast('Logging out...')">
+                                            <div class="menu-icon-wrap" style="background:#181616;"><ion-icon
+                                                    name="log-out-outline"
+                                                    style="font-size:18px;color:#e5183d;"></ion-icon></div>
+                                            <div class="menu-text">
+                                                <div class="menu-title" style="color:#e5183d;">Log Out</div>
+                                                <div class="menu-sub">alex.kim@email.com</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="height:20px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pb-safe"></div>
+                    </div>
+
+                </div><!-- /content-inner -->
+            </div><!-- /content-scroll -->
+        </div><!-- /main-area -->
+    </div><!-- /app-shell -->
+
+    <!-- Bottom Nav (mobile only) -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-btn active" id="nav-home" onclick="navigate('homeScreen')"><ion-icon
+                name="home-outline"></ion-icon><span class="nav-label">Home</span></button>
+        <button class="nav-btn" id="nav-activity" onclick="navigate('activityScreen')"><ion-icon
+                name="receipt-outline"></ion-icon><span class="nav-label">Activity</span></button>
+        <button class="nav-btn send-nav" onclick="navigate('sendScreen')">
+            <div class="send-circle"><ion-icon name="paper-plane-outline"></ion-icon></div><span class="nav-label"
+                style="color:var(--pp-gold);font-weight:700;">Send</span>
+        </button>
+        <button class="nav-btn" onclick="showToast('Wallet coming soon!')"><ion-icon
+                name="wallet-outline"></ion-icon><span class="nav-label">Wallet</span></button>
+        <button class="nav-btn" id="nav-profile" onclick="navigate('profileScreen')"><ion-icon
+                name="person-circle-outline"></ion-icon><span class="nav-label">Profile</span></button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+   <script src="script.js"></script>
+</body>
+</html>
